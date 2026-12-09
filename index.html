@@ -1,2 +1,362 @@
-<h1>ed-kauf's main index page</h1>
-<a href="/html1/">LINK TO HTML1</a>
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>GG Copycat F26</title>
+    <link rel="stylesheet" href="./styles.css">
+
+    <!-- p5 -->
+    <script src="https://cdn.jsdelivr.net/npm/p5@2.3.4/lib/p5.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/p5.sound@0.4.2/dist/p5.sound.min.js"></script>
+
+</head>
+
+<body>
+    <script src="index.js"></script>
+
+    <header>
+        <h1>Guilty Gear Strive: Shader Recreation for GLSL</h1>
+        <div class="img-div">
+            <img class="top-img" src="/images/final_l.png">
+            <img class="top-img" src="/images/final_wide.png">
+            <img class="top-img" src="/images/final.png">
+            <img class="top-img" src="/images/final_r.png">
+        </div>
+
+        <nav id="head-nav">
+            <div>
+                <p><a href="#article-shaders">Shaders</a></p>
+            </div>
+            <div>
+                <p><a href="#article-ggs">Guilty Gear</a></p>
+            </div>
+            <div>
+                <p><a href="#article-ra">Recreation & Analysis</a></p>
+            </div>
+        </nav>
+    </header>
+
+    <article id="article-shaders">
+        <h2 id="h2-shaders">SHADERS</h2>
+        <div>
+            <p>What are shaders? You’re probably familiar with them from different games, but simply put, they are
+                programs
+                that take data and show you a picture on your screen. They can be part of anything from simple photo
+                filters
+                to hyper-realistic 3D games.
+                Operating systems, applications, and the web all use shader languages to process images.
+                Here’s an overview of some major languages:
+            </p>
+        </div>
+
+        <article>
+            <div class="box">
+                <h3>LOW-LEVEL</h3>
+
+                <p>
+                    These ones are mostly older. Low-level means that they’re hard for people to read, and high-level
+                    languages
+                    are built on top of them. (Ex. Cg, MSL, RSL, ARB, ect.)
+                </p>
+            </div>
+            <div class="box">
+                <h3>HLSL</h3>
+                <h4>High-Level Shader Language</h4>
+                <p>
+                    This language is optimized for speed, which is very important for real-time rendering (the kind you
+                    need
+                    for
+                    games). It’s used by Unity and Unreal–which is the engine Strive was made with.
+                </p>
+            </div>
+            <div class="box">
+                <h3>OSL</h3>
+                <h4>Open Shader Language</h4>
+                <p>
+                    Made by Sony for Maya’s Arnold renderer, OSL has been used for every major movie with VFX or 3D
+                    animations
+                    since 2011. It’s also used by Blender’s Cycles renderer, which has been used for many recreations of
+                    the
+                    Guilty Gear style.
+                </p>
+            </div>
+            <div class="box">
+                <h3>GLSL</h3>
+                <h4>OpenGL Shader Language</h4>
+                <p>
+                    OpenGL(Graphics Library) is a C-based API for rendering computer graphics. WebGL is another API
+                    which
+                    bridges OpenGL and Javascript, a language often used for interactivity on the web. GLSL is the
+                    shader
+                    language for this system.
+                </p>
+            </div>
+        </article>
+
+    </article>
+
+    <article id="article-ggs">
+        <h2 id="h2-ggs">GUILTY GEAR - STRIVE</h2>
+        <div>
+            <p>Guilty Gear - Strive is the latest in a series of fighting games made by Arc System Works,
+                a video game development company based in Japan. The original Guilty Gear
+                came out in 1998 and Strive, currently on it's 5th edition, came out in 2021.
+                The series has long been known for its use of “3D Anime”, a stylistic imitation of classic,
+                hand-drawn anime.
+            </p>
+            <div class="fig-div">
+                <figure>
+                    <img src="/images/face1.jpg">
+                    <img src="/images/face2.jpg">
+                    <img src="/images/face3.jpg">
+                    <figcaption>credit: <a href="guiltygear.com/ggst">guiltygear.com/ggst</a></figcaption>
+                </figure>
+            </div>
+
+
+
+            <p>
+                This is a subgenre of 2.5D, using 3D assets to create a 2D looking final product.
+                While Guilty Gear is notable in a lot of ways,
+                I'm interested in the very particular way ASW uses shaders.
+            </p>
+        </div>
+    </article>
+
+    <article id="article-ra">
+        <h2 id="h2-ra">RECREATION & ANALYSIS</h2>
+        <div>
+            <p>Let's look at my attempt to recreate Guilty Gear shaders in GLSL with P5.JS and a free model from Strive.
+            </p>
+        </div>
+        <article id="article-toon">
+            <h3 id="h3-toon">TOON/CELL SHADING</h3>
+            <div>
+                <p>When we see objects in real life, shadows are gradients.
+                    Even 3D graphics that are otherwise very realistic become much less convincing
+                    when they experience banding, or posterization, in their lighting.
+                    This happens from a combination of problems with screen resolution,
+                    processing power, and system color spaces.
+                </p>
+                <div class="fig-div">
+                    <figure>
+                        <h4>Soft Shading</h4>
+                        <img src="/images/fabric-soft.jpeg">
+                        <figcaption>credit: Adobe Stock</figcaption>
+                    </figure>
+
+                    <figure>
+                        <h4>Posterization/Banding</h4>
+                        <img src="/images/fabric-banded.jpg">
+                    </figure>
+                </div>
+
+                <p>
+                    Lighting in 3D simulation generally involves a lot of math,
+                    but visually the system isn't too complicated.
+                    Typically, we draw lines between a light source and the surface of the object being lit.
+                </p>
+
+                <p>
+                    <img id="utah" src="/images/utah_toon.png">
+                    Surfaces that are facing the light source are lit and the others are not.
+                    This can be tweaked to adjust the gradation of value, we tell the computer
+                    how much to light surfaces that are partially facing the source.
+                    Toon shading or cell shading refers to purposefully limiting
+                    the range of values and creating banding to make an object appear flatter.
+
+                    In Strive, they restrict it to a shadow value, a local value, and a highlight value.
+                    However, sometimes shadows of a fourth color are painted onto the model and appear regardless of
+                    light.
+                </p>
+            </div>
+        </article>
+        <article id="article-hull">
+            <h3 id="h3-hull">INVERSE HULL</h3>
+            <div>
+                <p>There are a lot of different ways to create line art for 3D graphics,
+                    and post-processing is a very common choice. These lines are created
+                    after frames have already been rendered during game run-time and are
+                    procedurally layered over areas of high contrast. It works essentially
+                    like how photo editing programs identify objects.
+                </p>
+                <figure>
+                    <img src="/images/post-process.jpg">
+                    <figcaption>credit: <a href="https://andy.moonbase.net/unreal-lithograph-post-process-shader/">Andy
+                            Moorer</a></figcaption>
+                </figure>
+                <p>
+                    This method makes it
+                    harder for artists to control the final outcome, and can potentially
+                    mis-identify what should and shouldn’t be lined. Post-processing techniques
+                    don’t have to access to the data inside the scene, like the models and
+                    lights, they only see the image on the screen, like the player does.
+                </p>
+                <p>
+                    The way Guilty Gear creates line art is called the “inverse hull” technique. This is a method
+                    games have used for a very long time, and it depends on geometry data, making it accurate to
+                    the shape of the objects.
+                    Let’s take a look at the way computers understand 3D models. Every model
+                    is a collection of vertex points, edges, and faces. This data is stored
+                    similarly to SVGs(Scalable Vector Graphics) where the computer receives
+                    all of the information necessary to recreate the object at any scale.
+                </p>
+                <p>
+                    Each face of a 3D model has a vector called a normal pointing away from
+                    the face, like a street pole coming straight out of the ground. These
+                    are very important for lighting because they describe the direction the
+                    plane is facing.
+                    <!-- <canvas></canvas>  -->
+                    If we don’t want the computer to light an object the way
+                    it would look in the real world, we can manipulate these normals to trick
+                    the computer into thinking that the faces are facing a new direction.
+                    Not every program discriminates between parts of a model that the viewer
+                    can see and parts that they can’t by default. A computer will render both
+                    sides of every face in a scene, unless you tell it not to. Picking faces to
+                    leave out of the render called culling, and it is most commonly used to
+                    ignore the back sides of objects to render scenes faster.
+                </p>
+                <figure>
+                    <img src="/images/normals.png">
+                    <figcaption>credit: docs.blender.org</figcaption>
+                </figure>
+                <p>
+                    Because back-face
+                    culling is so common, it’s a very accessible thing to turn on in many
+                    applications. But the “back-face” is determined by which way the normals
+                    are facing. So, if we flip the normals so they face inside of the object,
+                    and turn on back-face culling, the computer renders the inside and not
+                    the outside of an object.
+
+                    This creates an effect of translucency, where we can see the object and see
+                    through it at the same time.
+                    To make line art, we render two versions of the same object. One with the front faces rendered
+                    normally,
+                    and one that is slightly bigger and rendered with inverse normals and back-face culling.
+
+                    Inverse hull
+                    comes with a lot more customization, as the hull mesh can be manipulated to change line weight,
+                    color,
+                    and depth, which is out of the scope of this project, but looks very cool in Strive.
+                </p>
+            </div>
+        </article>
+        <article id="article-width">
+            <h3 id="h3-width">CAMERA DEPENDANT LINE WEIGHT</h3>
+            <div>
+                <p id="width-p-top">With the hull method we've used, the outline is always proportional to the size of
+                    the model.
+                    That means, when the model looks small, the
+                    outline looks small, and when the model looks big, the outline looks big. These thick lines are not
+                    what we expect from anime, and to fix it, we'll need to rework that
+                    relationship.</p>
+                <iframe src="https://editor.p5js.org/eddiekad/full/3klXIbeRb"></iframe>
+                <iframe src="https://editor.p5js.org/eddiekad/full/8O1P2QBfq"></iframe>
+                <p id="width-p-bottom">
+                    We call the point of view that a 3D scene is rendered from a camera, so that we can visualize it
+                    like a
+                    real set. The area that a camera can see is its field of view, or frustum, which for us is the box
+                    that
+                    we see the model inside. The camera has a set position, and if we're treating this like a set, when
+                    we
+                    want to see the model bigger, we don't size it up, we move the camera closer. That means we can
+                    relate
+                    the hull size to the distance between the model and the camera. As the camera moves in, we want the
+                    hull
+                    to get closer and closer to the size of the regular mesh.
+
+                    Using this distance, the frustum, and our desired line weight, we can represent this relationship
+                    with a
+                    tangent function.
+                </p>
+            </div>
+        </article>
+    </article>
+
+    <article id="article-sources">
+        <h3>SOURCES</h3>
+        <div>
+            <h4>Docs/Reference Pages</h4>
+            <ul>
+                <li>Guilty Gear Style Summary by Noggi - <a
+                        href="noggi3d.notion.site/guilty-gear-style-summary">noggi3d.notion.site/guilty-gear-style-summary</a>
+                </li>
+                <li>MDN Docs - <a href="developer.mozilla.org">developer.mozilla.org</a></li>
+                <li>OpenGL 4.6 Core Profile - <a
+                        href="registry.khronos.org/OpenGL/specs/gl/glspec46.core.pdf">registry.khronos.org/OpenGL/specs/gl/glspec46.core.pdf</a>
+                </li>
+                <li>OpenGL Docs - <a href="docs.gl">docs.gl</a></li>
+                <li>OpenGL ES Shading Language Ver. 1.0 - <a
+                        href="khronos.org/files/opengles_shading_language.pdf">khronos.org/files/opengles_shading_language.pdf</a>
+                </li>
+                <li>OpenGL Wiki - <a href="en.wikipedia.org/wiki/OpenGL">en.wikipedia.org/wiki/OpenGL</a></li>
+                <li>P5.js Reference - <a href="p5js.org">p5js.org</a></li>
+                <li>P5 WebGL Contributor Docs - <a
+                        href="p5js.org/contribute/webgl_mode_architecture">p5js.org/contribute/webgl_mode_architecture</a>
+                </li>
+                <li>Shading Language Wiki - <a
+                        href="https://en.wikipedia.org/wiki/Shading_language">en.wikipedia.org/wiki/Shading_language</a>
+                </li>
+                <li>Typhoon Labs GLSL Basics - <a
+                        href="opengl.org/sdk/docs/tutorials/TyphoonLabs/Chapter_2.pdf">opengl.org/sdk/docs/tutorials/TyphoonLabs/Chapter_2.pdf</a>
+                </li>
+            </ul>
+            <h4>Tutorials</h4>
+            <ul>
+                <li>Anton Gerdelan Vertex Buffer Objects - <a
+                        href="antongerdelan.net/opengl/vertexbuffers.html">antongerdelan.net/opengl/vertexbuffers.html</a>
+                </li>
+                <li>Barney Codes Introduction to Shaders: Learn the Basics! - <a
+                        href="youtube.com/watch?v=3mfvZ-mdtZQ&t=1376s">youtube.com/watch?v=3mfvZ-mdtZQ&t=1376s</a></li>
+                <li>Book of Shaders - <a href="thebookofshaders.com">thebookofshaders.com</a></li>
+                <li>Lighthouse 3D OpenGL 1.2 Toon Shader Version II - <a
+                        href="lighthouse3d.com/tutorials/glsl-12-tutorial/toon-shader-version-ii">lighthouse3d.com/tutorials/glsl-12-tutorial/toon-shader-version-ii</a>
+                </li>
+                <li>Moonjump Toon Shading (Cell Shading) - <a
+                        href="moonjump.com/game-dev-mechanics-toon-shading-cel-shading-how-it-works">moonjump.com/game-dev-mechanics-toon-shading-cel-shading-how-it-works</a>
+                </li>
+                <li>WebGL Fundamentals Shaders and GLSL - <a
+                        href="webglfundamentals.org/webgl/lessons/webgl-shaders-and-glsl.html">webglfundamentals.org/webgl/lessons/webgl-shaders-and-glsl.html</a>
+                </li>
+
+            </ul>
+            <h4>Models</h4>
+            <ul>
+                <li>Sol Badguy & Junkyard Dog Guilty Gear Strive:</li>
+                <p class="sublist">Download - <a href="skfb.ly/pADr8">skfb.ly/pADr8</a></p>
+                <p class="sublist">Download Source - <a href="deviantart.com/o-dv89-o">deviantart.com/o-dv89-o</a>
+                </p>
+                <li>Utah Teapot 2026 - <a href="">graphics.cs.utah.edu/teapot/</a></li>
+            </ul>
+        </div>
+    </article>
+
+
+    <footer>
+        <nav id="foot-nav">
+            <div>
+                <p><a href="#article-shaders">Shaders</a></p>
+            </div>
+            <div>
+                <p><a href="#article-ggs">Guilty Gear</a></p>
+            </div>
+            <div>
+                <p><a href="#article-ra">Recreation & Analysis</a></p>
+            </div>
+        </nav>
+
+        <address>
+            <p>Made @ MCAD Fall 2026 by Edison Kaufman</p>
+            <p><a href="ekaufman@mcad.edu">ekaufman@mcad.edu</a></p>
+
+        </address>
+    </footer>
+
+
+
+</body>
+
+</html>
